@@ -119,3 +119,17 @@ Perfmon imports are required.
 
 See [[Importer Options#relog-dsn-odbc-driver-selection-and-encryption]] for the complete selection
 and fallback behavior.
+
+### 13. Post-processing fails on a case-sensitive database with filter-driver data
+
+Older builds can fail during `SQLNexus_PostProcessing.sql` when importing a SQL LogScout
+collection containing **Basic - filter drivers info**. The application log reports
+`Could not find stored procedure 'SP_EXECUTESQL'`; the integer-altitude fallback queries also
+contain an incorrectly cased `F1` alias.
+
+- Use a build that calls `sys.sp_executesql` and consistently uses the declared `f1` alias.
+  Case-sensitive databases remain supported; changing the database collation is not required.
+- Update the complete SQL Nexus distribution rather than editing the installed script alone:
+  scripts must match the application's SHA-256 integrity allowlist.
+- The failed import may be partial. Re-import the collection into a new database, or select
+  **Drop existing tables** before re-importing into the same database.

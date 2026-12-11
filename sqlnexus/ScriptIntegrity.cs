@@ -34,7 +34,7 @@ namespace sqlnexus
             { Application.StartupPath + "\\" + "PerfStatsAnalysis.sql", "77C311C2B80FEC866F5B4EBB77BFC19C2A0813A0D15EE97B544C6432E67A0D33" },
             { Application.StartupPath + "\\" + "ReadTracePostProcessing.sql", "9244659FFF95BCA5D5C118DDFDAB2E3D9138CAE913D2F52488A01CD72749E5B1" },
             { Application.StartupPath + "\\" + "ReadTraceReportValidate.sql", "92A575503905D2CABEE18D1804D1DCDCACD12FACD912B16E1040C923AB168E02" },
-            { Application.StartupPath + "\\" + "SQLNexus_PostProcessing.sql", "E631283CF30456C26AD3DBE9C345832581C6BB0D91A2B187A98DBBD314ADD73A" },
+            { Application.StartupPath + "\\" + "SQLNexus_PostProcessing.sql", "B7363110385A61FBD2619A14370087F9FE807A489C9521C6FB73BA607E6FDDAF" },
             { Application.StartupPath + "\\" + "TraceTimestampPostProcessing.sql", "ED1D29CD45FBA42F01D96F99CF9E94695B5677C3DF4CCD9499097A829E01C804" },
             { Application.StartupPath + "\\" + "SQLNexus_PreProcessing.sql", "81465871D11C26E93329C5F60CBACED1311E97205B29CD8E5526273018168FF6" },
             { Application.StartupPath + "\\" + "PostBuild.cmd", "741ABE8E8750EE4F010268B29C08B645EAB3EAE4E805D46CD5CA100926E00A48" },
