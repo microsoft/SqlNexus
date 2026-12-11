@@ -79,6 +79,14 @@ identifiers are quoted. The four aggregate branches and `Type`/`Value` result sh
 are preserved. These checks do not execute SQL or require a SQL Server.
 `ScriptIntegrityCheckerTests` also verifies the deployed script's SHA-256 allowlist entry.
 
+### Filter-driver post-processing script
+
+`SqlNexusPostProcessingScriptTests` checks both filter-driver tables' exact-altitude
+and integer-altitude fallback commands. All four commands must use `sys.sp_executesql`,
+and fallback altitude references must match the declared lowercase `f1` alias so they
+resolve on case-sensitive databases. These source-contract tests require no SQL Server.
+`ScriptIntegrityCheckerTests` verifies the deployed script's SHA-256 allowlist entry.
+
 ### PerfStats snapshot script
 
 `PerfStatsAnalysisScriptTests` checks the source contract for `DataSet_GetSnapshot`.
