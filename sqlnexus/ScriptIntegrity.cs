@@ -31,7 +31,7 @@ namespace sqlnexus
         // Store expected hashes for each allowed script
 
         private static readonly Dictionary<string, string> ScriptHashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-            { Application.StartupPath + "\\" + "PerfStatsAnalysis.sql", "77C311C2B80FEC866F5B4EBB77BFC19C2A0813A0D15EE97B544C6432E67A0D33" },
+            { Application.StartupPath + "\\" + "PerfStatsAnalysis.sql", "9AB13746D78B8C6082940CC742F75954B2DF3AC43DBC11FB25CB7DF370B72B16" },
             { Application.StartupPath + "\\" + "ReadTracePostProcessing.sql", "9244659FFF95BCA5D5C118DDFDAB2E3D9138CAE913D2F52488A01CD72749E5B1" },
             { Application.StartupPath + "\\" + "ReadTraceReportValidate.sql", "92A575503905D2CABEE18D1804D1DCDCACD12FACD912B16E1040C923AB168E02" },
             { Application.StartupPath + "\\" + "SQLNexus_PostProcessing.sql", "B7363110385A61FBD2619A14370087F9FE807A489C9521C6FB73BA607E6FDDAF" },

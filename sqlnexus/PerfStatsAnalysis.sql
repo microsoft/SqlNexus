@@ -1747,7 +1747,7 @@ GO
 INSERT INTO dbo.tbl_PERF_STATS_SCRIPT_RUNTIMES
 SELECT DISTINCT
        runtime
-FROM tbl_requests src
+FROM dbo.tbl_REQUESTS src
 WHERE src.runtime IS NOT NULL
       AND NOT EXISTS
       (

@@ -129,6 +129,9 @@ contain an incorrectly cased `F1` alias.
 
 - Use a build that calls `sys.sp_executesql` and consistently uses the declared `f1` alias.
   Case-sensitive databases remain supported; changing the database collation is not required.
+- If the filter-driver post-processing completes but `PerfStatsAnalysis.sql` then fails with
+  `Invalid object name 'tbl_requests'`, use a build whose request-runtime queries reference
+  `dbo.tbl_REQUESTS`, matching the imported table's case-sensitive name.
 - Update the complete SQL Nexus distribution rather than editing the installed script alone:
   scripts must match the application's SHA-256 integrity allowlist.
 - The failed import may be partial. Re-import the collection into a new database, or select
