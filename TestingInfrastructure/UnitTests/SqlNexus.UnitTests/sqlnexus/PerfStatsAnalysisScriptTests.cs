@@ -43,6 +43,21 @@ namespace SqlNexus.UnitTests.sqlnexus
         }
 
         [TestMethod]
+        public void RequestRuntimeSources_CaseSensitiveDatabase_UseDeclaredTableName()
+        {
+            string script = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "sqlnexus", "PerfStatsAnalysis.sql"));
+            MatchCollection sources = Regex.Matches(script,
+                @"\bFROM\s+(?<table>(?:dbo\.)?tbl_requests)\s+src\b", RegexOptions.IgnoreCase);
+
+            Assert.AreEqual(2, sources.Count, "Both request-runtime population queries must be present.");
+            foreach (Match source in sources)
+            {
+                Assert.AreEqual("dbo.tbl_REQUESTS", source.Groups["table"].Value,
+                    "Request-runtime queries must match the imported table's case-sensitive name.");
+            }
+        }
+
+        [TestMethod]
         public void BestPracticesExternalUrls_LegacyHttpLinks_UseSupportedHttpsDestinations()
         {
             string script = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "sqlnexus", "PerfStatsAnalysis.sql"));

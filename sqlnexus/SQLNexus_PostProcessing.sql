@@ -2248,7 +2248,7 @@ BEGIN
                  FROM dbo.tbl_fltmc_filters f1
                      INNER JOIN dbo.filter_driver_altitudes f2
                        ON (f1.Altitude = f2.Altitude);';
-    EXEC SP_EXECUTESQL @query;
+    EXEC sys.sp_executesql @query;
 
      SET @query
         = N'UPDATE dbo.tbl_fltmc_filters
@@ -2257,9 +2257,9 @@ BEGIN
                      Company = f2.Company
                  FROM dbo.tbl_fltmc_filters f1
                      INNER JOIN dbo.filter_driver_altitudes f2
-                       ON (FLOOR(CAST(F1.Altitude AS float))= f2.Altitude)
+                       ON (FLOOR(CAST(f1.Altitude AS float))= f2.Altitude)
 					   AND f1.Company IS NULL;';
-    EXEC SP_EXECUTESQL @query;
+    EXEC sys.sp_executesql @query;
     --second update for null values ,using only integer part, just in case  if we are missing anything because of decimal numbers
 
 --tbl_fltmc_instances
@@ -2279,7 +2279,7 @@ BEGIN
                   FROM dbo.tbl_fltmc_instances f1
                       INNER JOIN dbo.filter_driver_altitudes f2
                         ON (f1.Altitude = f2.Altitude);';
-    EXEC SP_EXECUTESQL @query2;
+    EXEC sys.sp_executesql @query2;
 
      SET @query2
         = N'UPDATE dbo.tbl_fltmc_instances
@@ -2288,8 +2288,8 @@ BEGIN
                       Company = f2.Company
                   FROM dbo.tbl_fltmc_instances f1
                       INNER JOIN dbo.filter_driver_altitudes f2
-                        ON (FLOOR(CAST(F1.Altitude AS float)) = f2.Altitude)
+                        ON (FLOOR(CAST(f1.Altitude AS float)) = f2.Altitude)
 						AND f1.Company IS NULL;';
-    EXEC SP_EXECUTESQL @query2;
+    EXEC sys.sp_executesql @query2;
     --second update for null values ,using only integer part, just in case  if we are missing anything because of decimal numbers
 END;
