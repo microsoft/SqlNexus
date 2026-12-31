@@ -150,6 +150,43 @@ END";
                     "SELECT * FROM dbo.ReadExternalDiagnostics()"));
         }
 
+        [DataTestMethod]
+        [DataRow("SELECT * FROM ::fn_get_audit_file('C:\\audit\\*.sqlaudit', DEFAULT, DEFAULT)")]
+        [DataRow("SELECT * FROM ::fn_xe_file_target_read_file('\\\\example.invalid\\share\\events.xel', NULL, NULL, NULL)")]
+        [DataRow("SELECT * FROM ::fn_trace_gettable('C:\\traces\\events.trc', DEFAULT)")]
+        [DataRow("SELECT * FROM ::fn_dblog(NULL, NULL)")]
+        [DataRow("SELECT * FROM dbo.tbl_OS_WAIT_STATS CROSS APPLY ::fn_xe_file_target_read_file('C:\\events.xel', NULL, NULL, NULL)")]
+        [DataRow("WITH c AS (SELECT * FROM ::fn_get_audit_file('C:\\audit\\*.sqlaudit', DEFAULT, DEFAULT)) SELECT * FROM c")]
+        [DataRow("SELECT * FROM (SELECT * FROM ::fn_virtualfilestats(1, 1)) AS t")]
+        [DataRow("SELECT * FROM CHANGETABLE(CHANGES dbo.tbl_OS_WAIT_STATS, 0) AS c")]
+        [DataRow("SELECT * FROM CHANGETABLE(VERSION dbo.tbl_OS_WAIT_STATS, (id), (1)) AS c")]
+        [DataRow("SELECT * FROM FREETEXTTABLE(dbo.tbl_OS_WAIT_STATS, *, 'example') AS f")]
+        [DataRow("SELECT * FROM CONTAINSTABLE(dbo.tbl_OS_WAIT_STATS, *, 'example') AS c")]
+        [DataRow("SELECT * FROM GENERATE_SERIES(1, 10)")]
+        [DataRow("SELECT * FROM STRING_SPLIT('a,b', ',')")]
+        [DataRow("SELECT * FROM OPENJSON('{}')")]
+        [DataRow("SELECT * FROM OPENXML(@documentHandle, '/root')")]
+        [DataRow("SELECT * FROM @tableVariable")]
+        public void ValidateReadOnlyCustomQuery_NonRelationalTableSource_ThrowsInvalidOperationException(string query)
+        {
+            var exception = Assert.ThrowsException<InvalidOperationException>(() =>
+                global::SqlNexus.McpServer.DiagnosticAnalyzer.ValidateReadOnlyCustomQuery(query));
+
+            Assert.IsFalse(exception.Message.Contains("not valid T-SQL"), exception.Message);
+        }
+
+        [DataTestMethod]
+        [DataRow("SELECT a.HashID, b.NormText FROM (SELECT HashID FROM ReadTrace.tblBatches) a INNER JOIN ReadTrace.tblUniqueBatches b ON a.HashID = b.HashID")]
+        [DataRow("SELECT v.label FROM (VALUES ('example')) AS v(label)")]
+        [DataRow("SELECT * FROM dbo.Stats CROSS APPLY (SELECT 1 AS value) AS d")]
+        [DataRow("SELECT * FROM (dbo.a INNER JOIN dbo.b ON a.id = b.id) INNER JOIN dbo.c ON b.id = c.id")]
+        [DataRow("SELECT * FROM (SELECT category, amount FROM dbo.Stats) AS s PIVOT (SUM(amount) FOR category IN ([a], [b])) AS p")]
+        [DataRow("SELECT * FROM dbo.Stats UNPIVOT (amount FOR category IN ([a], [b])) AS u")]
+        public void ValidateReadOnlyCustomQuery_RelationalTableSource_DoesNotThrow(string query)
+        {
+            global::SqlNexus.McpServer.DiagnosticAnalyzer.ValidateReadOnlyCustomQuery(query);
+        }
+
         [TestMethod]
         public void ValidateReadOnlyCustomQuery_CustomScalarFunction_ThrowsInvalidOperationException()
         {

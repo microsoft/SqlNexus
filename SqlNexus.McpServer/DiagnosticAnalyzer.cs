@@ -2480,10 +2480,30 @@ namespace SqlNexus.McpServer
 
             public override void ExplicitVisit(SchemaObjectName node)
             {
-                if (node.Identifiers.Count > 2)
+                if (node.Identifiers.Count > 2 || node.ServerIdentifier != null || node.DatabaseIdentifier != null)
                     throw new InvalidOperationException("Cross-database and linked-server object references are not allowed");
 
                 base.ExplicitVisit(node);
+            }
+
+            public override void Visit(TableReference node)
+            {
+                // Exact types keep future ScriptDom table-source subclasses fail-closed.
+                Type type = node.GetType();
+                if (type != typeof(NamedTableReference) &&
+                    type != typeof(QueryDerivedTable) &&
+                    type != typeof(QualifiedJoin) &&
+                    type != typeof(UnqualifiedJoin) &&
+                    type != typeof(JoinParenthesisTableReference) &&
+                    type != typeof(InlineDerivedTable) &&
+                    type != typeof(PivotedTableReference) &&
+                    type != typeof(UnpivotedTableReference))
+                {
+                    throw new InvalidOperationException(
+                        $"Table reference '{type.Name}' is not allowed in custom queries");
+                }
+
+                base.Visit(node);
             }
 
             public override void ExplicitVisit(AdHocTableReference node)

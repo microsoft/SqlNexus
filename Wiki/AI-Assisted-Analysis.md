@@ -348,6 +348,12 @@ Run: SELECT TOP 100 * FROM tbl_OS_WAIT_STATS ORDER BY runtime
 You can also cross-check the same data using the built-in reports (see [[Reports]]) and the
 queries on the [[Reports via SQL Queries]] page.
 
+Custom queries accept one read-only `SELECT` with relational table sources such as named tables,
+joins, derived tables, `VALUES`, `PIVOT`, and `UNPIVOT`. Table-valued functions (including
+`::fn_*`) and other non-relational sources are rejected. Validation does not inspect the definitions
+of named tables, views, or synonyms, so use a least-privilege SQL identity and restrict its access
+to external objects and sensitive data.
+
 ## Manual configuration (advanced)
 
 Use manual configuration only when the registration script cannot be used, when you need SQL
