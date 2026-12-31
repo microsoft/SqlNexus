@@ -188,6 +188,17 @@ END";
         }
 
         [TestMethod]
+        public void ValidateReadOnlyCustomQuery_SchemaQualifiedPivotAggregate_ThrowsInvalidOperationException()
+        {
+            var query = "SELECT * FROM (SELECT category, amount FROM dbo.Stats) AS s PIVOT (dbo.MyAggregate(amount) FOR category IN ([a], [b])) AS p";
+
+            var exception = Assert.ThrowsException<InvalidOperationException>(() =>
+                global::SqlNexus.McpServer.DiagnosticAnalyzer.ValidateReadOnlyCustomQuery(query));
+
+            Assert.AreEqual("Schema-qualified and user-defined functions are not allowed in custom queries", exception.Message);
+        }
+
+        [TestMethod]
         public void ValidateReadOnlyCustomQuery_CustomScalarFunction_ThrowsInvalidOperationException()
         {
             Assert.ThrowsException<InvalidOperationException>(() =>
