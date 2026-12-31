@@ -514,8 +514,10 @@ SQL Nexus Database
 
 ### Security
 - ScriptDom AST validation permits exactly one `SELECT` statement, optionally preceded by a CTE
-- Rejects multiple statements, `SELECT INTO`, cross-database and linked-server references, external rowsets, table-valued functions, schema-qualified or user-defined scalar functions, variable assignment, sequence mutation, and table or query hints
+- Custom query table sources are restricted to named tables, derived tables, joins, `VALUES`, `PIVOT`, and `UNPIVOT`; other table sources, including table-valued functions (also `::fn_*`), are rejected
+- Rejects multiple statements, `SELECT INTO`, cross-database and linked-server references, external rowsets, schema-qualified or user-defined scalar functions, variable assignment, sequence mutation, and table or query hints
 - Use least-privilege SQL credentials (`db_datareader` on the SQL Nexus database) when SQL Authentication is enabled
+- AST validation does not inspect the definitions of named tables, views, or synonyms; restrict SQL permissions and access to external objects and sensitive data accordingly
 - Custom queries have a 60-second timeout and return at most 1,000 rows; built-in diagnostics retain their 120-second timeout
 - Wraps every diagnostic result in a structured, untrusted-data envelope and neutralizes high-confidence instruction-like content in both JSON values and property names before model inference
 - Parses analyzer output once and applies one complete PII scrub at the final response boundary; each log sink independently scrubs the limited fields it writes

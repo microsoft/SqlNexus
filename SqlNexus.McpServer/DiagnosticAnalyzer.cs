@@ -2480,8 +2480,40 @@ namespace SqlNexus.McpServer
 
             public override void ExplicitVisit(SchemaObjectName node)
             {
-                if (node.Identifiers.Count > 2)
+                if (node.Identifiers.Count > 2 || node.ServerIdentifier != null || node.DatabaseIdentifier != null)
                     throw new InvalidOperationException("Cross-database and linked-server object references are not allowed");
+
+                base.ExplicitVisit(node);
+            }
+
+            public override void Visit(TSqlFragment node)
+            {
+                Type type = node.GetType();
+                // Exact types keep future ScriptDom table-source subclasses fail-closed.
+                if (node is TableReference &&
+                    type != typeof(NamedTableReference) &&
+                    type != typeof(QueryDerivedTable) &&
+                    type != typeof(QualifiedJoin) &&
+                    type != typeof(UnqualifiedJoin) &&
+                    type != typeof(OdbcQualifiedJoinTableReference) &&
+                    type != typeof(JoinParenthesisTableReference) &&
+                    type != typeof(InlineDerivedTable) &&
+                    type != typeof(PivotedTableReference) &&
+                    type != typeof(UnpivotedTableReference))
+                {
+                    throw new InvalidOperationException(
+                        $"Table reference '{type.Name}' is not allowed in custom queries");
+                }
+
+                base.Visit(node);
+            }
+
+            public override void ExplicitVisit(PivotedTableReference node)
+            {
+                // PIVOT aggregate names are not represented as FunctionCall nodes.
+                if (node.AggregateFunctionIdentifier != null &&
+                    node.AggregateFunctionIdentifier.Identifiers.Count > 1)
+                    throw new InvalidOperationException("Schema-qualified and user-defined functions are not allowed in custom queries");
 
                 base.ExplicitVisit(node);
             }
