@@ -2494,6 +2494,7 @@ namespace SqlNexus.McpServer
                     type != typeof(QueryDerivedTable) &&
                     type != typeof(QualifiedJoin) &&
                     type != typeof(UnqualifiedJoin) &&
+                    type != typeof(OdbcQualifiedJoinTableReference) &&
                     type != typeof(JoinParenthesisTableReference) &&
                     type != typeof(InlineDerivedTable) &&
                     type != typeof(PivotedTableReference) &&
@@ -2504,6 +2505,16 @@ namespace SqlNexus.McpServer
                 }
 
                 base.Visit(node);
+            }
+
+            public override void ExplicitVisit(PivotedTableReference node)
+            {
+                // PIVOT aggregate names are not represented as FunctionCall nodes.
+                if (node.AggregateFunctionIdentifier != null &&
+                    node.AggregateFunctionIdentifier.Identifiers.Count > 1)
+                    throw new InvalidOperationException("Schema-qualified and user-defined functions are not allowed in custom queries");
+
+                base.ExplicitVisit(node);
             }
 
             public override void ExplicitVisit(AdHocTableReference node)
