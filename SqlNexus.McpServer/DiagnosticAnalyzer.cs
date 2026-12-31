@@ -2486,11 +2486,12 @@ namespace SqlNexus.McpServer
                 base.ExplicitVisit(node);
             }
 
-            public override void Visit(TableReference node)
+            public override void Visit(TSqlFragment node)
             {
-                // Exact types keep future ScriptDom table-source subclasses fail-closed.
                 Type type = node.GetType();
-                if (type != typeof(NamedTableReference) &&
+                // Exact types keep future ScriptDom table-source subclasses fail-closed.
+                if (node is TableReference &&
+                    type != typeof(NamedTableReference) &&
                     type != typeof(QueryDerivedTable) &&
                     type != typeof(QualifiedJoin) &&
                     type != typeof(UnqualifiedJoin) &&

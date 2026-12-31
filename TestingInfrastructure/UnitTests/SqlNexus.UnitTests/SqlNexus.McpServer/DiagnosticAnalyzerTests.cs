@@ -175,6 +175,17 @@ END";
             Assert.IsFalse(exception.Message.Contains("not valid T-SQL"), exception.Message);
         }
 
+        [TestMethod]
+        public void ValidateReadOnlyCustomQuery_NestedOpenJson_RejectsTableReference()
+        {
+            var query = "SELECT * FROM (SELECT * FROM OPENJSON('{}')) AS t";
+
+            var exception = Assert.ThrowsException<InvalidOperationException>(() =>
+                global::SqlNexus.McpServer.DiagnosticAnalyzer.ValidateReadOnlyCustomQuery(query));
+
+            Assert.AreEqual("Table reference 'OpenJsonTableReference' is not allowed in custom queries", exception.Message);
+        }
+
         [DataTestMethod]
         [DataRow("SELECT a.HashID, b.NormText FROM (SELECT HashID FROM ReadTrace.tblBatches) a INNER JOIN ReadTrace.tblUniqueBatches b ON a.HashID = b.HashID")]
         [DataRow("SELECT v.label FROM (VALUES ('example')) AS v(label)")]
